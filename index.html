@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgencyOS</title>
+  <meta
+    name="description"
+    content="AgencyOS by Corelytic is an offline-first agency operations system for leads, onboarding, briefs, campaigns, deliverables, approvals, tasks, events, PR, finance, reporting, and workspace control."
+  />
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand-card">
+        <img src="assets/icons/logo.svg" alt="" class="brand-card__logo" />
+        <div>
+          <div class="brand-card__name">AgencyOS</div>
+          <div class="brand-card__sub">Offline operations workspace</div>
+        </div>
+      </div>
+
+      <div class="workspace-card" id="workspaceSummary"></div>
+
+      <nav class="nav" id="nav">
+        <div class="nav__group-label">Core Engine</div>
+        <div class="nav__group-copy">Intake, activation, execution, delivery, and approval control in one shared backbone.</div>
+        <button class="navbtn is-active" data-view="dashboard" type="button">
+          <span class="navbtn__ico">Overview</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="navbtn" data-view="leads" type="button">
+          <span class="navbtn__ico">Leads</span>
+          <span>Leads</span>
+        </button>
+        <button class="navbtn" data-view="onboarding" type="button">
+          <span class="navbtn__ico">Ready</span>
+          <span>Onboarding</span>
+        </button>
+        <button class="navbtn" data-view="clients" type="button">
+          <span class="navbtn__ico">Clients</span>
+          <span>Clients</span>
+        </button>
+        <button class="navbtn" data-view="briefs" type="button">
+          <span class="navbtn__ico">Brief</span>
+          <span>Briefs</span>
+        </button>
+        <button class="navbtn" data-view="tasks" type="button">
+          <span class="navbtn__ico">Tasks</span>
+          <span>Tasks</span>
+        </button>
+        <button class="navbtn" data-view="deliverables" type="button">
+          <span class="navbtn__ico">Ship</span>
+          <span>Deliverables</span>
+        </button>
+        <button class="navbtn" data-view="approvals" type="button">
+          <span class="navbtn__ico">Review</span>
+          <span>Approvals</span>
+        </button>
+
+        <div class="nav__group-label">Workspaces</div>
+        <div class="nav__group-copy">Specialized execution areas for marketing, events, PR, and finance.</div>
+        <button class="navbtn" data-view="marketing" type="button">
+          <span class="navbtn__ico">Market</span>
+          <span>Marketing</span>
+        </button>
+        <button class="navbtn" data-view="events" type="button">
+          <span class="navbtn__ico">Events</span>
+          <span>Events</span>
+        </button>
+        <button class="navbtn" data-view="pr" type="button">
+          <span class="navbtn__ico">PR</span>
+          <span>PR</span>
+        </button>
+        <button class="navbtn" data-view="finance" type="button">
+          <span class="navbtn__ico">Finance</span>
+          <span>Finance</span>
+        </button>
+
+        <div class="nav__group-label">Management</div>
+        <div class="nav__group-copy">Agency-wide oversight for workload, health, reporting, and audit history.</div>
+        <button class="navbtn" data-view="timeline" type="button">
+          <span class="navbtn__ico">Timeline</span>
+          <span>Operations Timeline</span>
+        </button>
+        <button class="navbtn" data-view="team" type="button">
+          <span class="navbtn__ico">Team</span>
+          <span>Team</span>
+        </button>
+        <button class="navbtn" data-view="reports" type="button">
+          <span class="navbtn__ico">Reports</span>
+          <span>Reports</span>
+        </button>
+        <button class="navbtn" data-view="activity" type="button">
+          <span class="navbtn__ico">Audit</span>
+          <span>Activity</span>
+        </button>
+      </nav>
+
+      <details class="sidebar__footer sidebar__tools">
+        <summary class="sidebar__tools-summary">
+          <span>Workspace Tools</span>
+          <span class="sidebar__tools-state">Utilities</span>
+        </summary>
+        <div class="sidebar__tools-body">
+          <div class="nav__group-copy nav__group-copy--utility">Utilities stay accessible without competing with the operating modules.</div>
+          <button id="quickActionBtn" class="btn btn--primary btn--sm btn--block" type="button">
+            Quick Add
+          </button>
+          <button id="sidebarSearchBtn" class="btn btn--ghost btn--sm btn--block" type="button">
+            Quick Jump
+          </button>
+          <button class="navbtn navbtn--utility" data-view="settings" type="button">
+            <span class="navbtn__ico">Setup</span>
+            <span>Settings / Data</span>
+          </button>
+          <div class="sidebar__footer-row">
+            <button id="quickExport" class="btn btn--ghost btn--sm" type="button">Export Data</button>
+            <button id="themeToggle" class="btn btn--ghost btn--sm" type="button">Theme</button>
+          </div>
+          <div class="sidebar__hint">Runs entirely offline using browser storage and workspace JSON export.</div>
+        </div>
+      </details>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button id="mobileMenuBtn" class="btn btn--ghost btn--sm only-mobile" type="button" aria-label="Open navigation">
+            Menu
+          </button>
+          <div>
+            <div id="viewTitle" class="topbar__title">Dashboard</div>
+            <div id="viewMeta" class="topbar__meta">Agency command center</div>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <div class="search">
+            <input id="globalSearchInput" class="search__input" type="search" placeholder="Search leads, clients, briefs, campaigns, tasks, approvals, events, invoices, PR..." />
+            <button id="globalSearchBtn" class="btn btn--sm btn--ghost" type="button">Search</button>
+          </div>
+          <button id="notifBtn" class="btn btn--ghost btn--sm" type="button">
+            Alerts
+            <span id="notifCount" class="pill is-zero" aria-hidden="true">0</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div id="viewRoot"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="panel" class="panel" aria-hidden="true">
+    <div class="panel__backdrop" data-action="panel-close"></div>
+    <div class="panel__card" role="dialog" aria-modal="true">
+      <div class="panel__head">
+        <div id="panelTitle" class="panel__title"></div>
+        <button class="btn btn--ghost btn--sm" data-action="panel-close" type="button">Close</button>
+      </div>
+      <div id="panelBody" class="panel__body"></div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-action="modal-close"></div>
+    <div class="modal__card" role="dialog" aria-modal="true">
+      <div class="modal__head">
+        <div id="modalTitle" class="modal__title"></div>
+        <button class="btn btn--ghost btn--sm" data-action="modal-close" type="button">Close</button>
+      </div>
+      <div id="modalBody" class="modal__body"></div>
+      <div id="modalFoot" class="modal__foot"></div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/js/templates.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/workflow.js"></script>
+  <script src="assets/js/timeline.js"></script>
+  <script src="assets/js/briefs.js"></script>
+  <script src="assets/js/brain.js"></script>
+  <script src="assets/js/clients.js"></script>
+  <script src="assets/js/campaigns.js"></script>
+  <script src="assets/js/planner.js"></script>
+  <script src="assets/js/tasks.js"></script>
+  <script src="assets/js/media.js"></script>
+  <script src="assets/js/workspaces.js"></script>
+  <script src="assets/js/reports.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
